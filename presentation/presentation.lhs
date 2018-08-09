@@ -36,7 +36,7 @@ What does a proof look like?
 \begin{frame}
 \frametitle{Game-Based Proofs}
 
-We can express properties as games between a challenger and an adversary.~\cite{codebasedgames}\pause
+We can express properties as games between a challenger and an adversary~\cite{codebasedgames}.\pause
 
 Two ways of looking at this:
 \begin{itemize}
@@ -95,7 +95,8 @@ record CmdStruct : Set1 where
 \begin{code}
 data FreeMonad (C : CmdStruct) : Set -> Set where
   ReturnFM  : A -> FreeMonad C A
-  InvokeFM  : (c : Command C) -> (Response C c -> FreeMonad C A) -> FreeMonad C A
+  InvokeFM  : (c : Command C) -> (Response C c -> FreeMonad C A)
+            -> FreeMonad C A
 \end{code}
 \end{block}
 \pause
@@ -136,6 +137,11 @@ Response  CryptoCS (SetState _)  = top
 
 We relate games by an inductively defined family of relations |==eE| indexed by a non-negative rational
 $\epsilon$.\pause
+
+The inductive rules are all straightforward.  Here is one example:
+\begin{block}{|uniform| insertion}
+|uniform n >>= const e| is $\epsilon$-indistinguishable from |e|.
+\end{block}
 \end{frame}
 
 \begin{frame}
@@ -146,8 +152,10 @@ How do we know |==eE| isn't trivial?
 We can make a model of our logic where |return true|, |coin|, and |return false| are distinct!
 \pause
 
-We represent a probability distribution over |A| as a list of |A * Q| pairs.
+We represent a probability distribution over |A| as a list of |A * Q| pairs.  This gives rise to a
+monad~\cite{probfunproghaskell}.
 \end{frame}
+
 \begin{frame}
 \frametitle{Multiplayer Systems}
 \begin{block}{Command Structure Implementations}
@@ -266,7 +274,8 @@ Work necessary to make a usable system:\pause
 Possible extensions:\pause
 \begin{itemize}
   \item Introduction of tactics.\pause
-  \item Non-embedded DSL for multiplayer systems.
+  \item Special syntax for multiplayer systems.\pause
+  \item Free arrows instead of free monads; parametrised monads instead of indexed monads.
 \end{itemize}
 \end{frame}
 
